@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #0a0a0c;
+  color: #ffb000;
+  font-family: 'JetBrains Mono', monospace;
+  overflow-x: hidden;
+  cursor: crosshair;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #000;
+}
+::-webkit-scrollbar-thumb {
+  background: #ffb000;
+}
+
+/* Glitch Effect */
+.glitch-wrapper {
+  position: relative;
+}
+.glitch {
+  position: relative;
+  color: #fff;
+  z-index: 1;
+}
+.glitch::before, .glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #0a0a0c;
+}
+.glitch::before {
+  left: 2px;
+  text-shadow: -2px 0 #ff3b1f;
+  clip: rect(24px, 550px, 90px, 0);
+  animation: glitch-anim 3s infinite linear alternate-reverse;
+}
+.glitch::after {
+  left: -2px;
+  text-shadow: -2px 0 #ffb000;
+  clip: rect(85px, 550px, 140px, 0);
+  animation: glitch-anim 2.5s infinite linear alternate-reverse;
+}
+@keyframes glitch-anim {
+  0% { clip: rect(10px, 9999px, 31px, 0); }
+  5% { clip: rect(70px, 9999px, 73px, 0); }
+  10% { clip: rect(16px, 9999px, 91px, 0); }
+  15% { clip: rect(6px, 9999px, 44px, 0); }
+  20% { clip: rect(98px, 9999px, 59px, 0); }
+  25% { clip: rect(18px, 9999px, 12px, 0); }
+  30% { clip: rect(10px, 9999px, 89px, 0); }
+  35% { clip: rect(94px, 9999px, 11px, 0); }
+  40% { clip: rect(4px, 9999px, 60px, 0); }
+  45% { clip: rect(66px, 9999px, 86px, 0); }
+  50% { clip: rect(25px, 9999px, 30px, 0); }
+  55% { clip: rect(14px, 9999px, 4px, 0); }
+  60% { clip: rect(61px, 9999px, 5px, 0); }
+  65% { clip: rect(54px, 9999px, 8px, 0); }
+  70% { clip: rect(24px, 9999px, 20px, 0); }
+  75% { clip: rect(78px, 9999px, 72px, 0); }
+  80% { clip: rect(12px, 9999px, 44px, 0); }
+  85% { clip: rect(83px, 9999px, 22px, 0); }
+  90% { clip: rect(96px, 9999px, 60px, 0); }
+  95% { clip: rect(31px, 9999px, 14px, 0); }
+  100% { clip: rect(51px, 9999px, 49px, 0); }
+}
+
+/* Scanlines overlay */
+.scanlines {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.2));
+  background-size: 100% 4px;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+/* Cyberpunk Buttons */
+.cyborg-btn {
+  background: transparent;
+  color: #ffb000;
+  font-family: 'Chakra Petch', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  border: 2px solid #ffb000;
+  padding: 12px 24px;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  clip-path: polygon(0 0, 100% 0, 100% 65%, 92% 100%, 0 100%);
+}
+.cyborg-btn:hover {
+  background: #ffb000;
+  color: #0a0a0c;
+  box-shadow: 0 0 15px #ffb000, 0 0 30px #ffb000;
+}
+.cyborg-btn-primary {
+  background: #ff3b1f;
+  color: #fff;
+  border-color: #ff3b1f;
+}
+.cyborg-btn-primary:hover {
+  background: transparent;
+  color: #ff3b1f;
+  box-shadow: 0 0 15px #ff3b1f, 0 0 30px #ff3b1f;
+}
+
+/* HUD Borders for cards */
+.hud-border {
+  border: 1px solid rgba(255, 176, 0, 0.2);
+  background: rgba(255, 176, 0, 0.03);
+  position: relative;
+  transition: all 0.3s ease;
+}
+.hud-border:hover {
+  background: rgba(255, 176, 0, 0.08);
+  border-color: rgba(255, 176, 0, 0.5);
+  box-shadow: inset 0 0 20px rgba(255, 176, 0, 0.1);
+}
+.hud-border::before, .hud-border::after {
+  content: '';
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border: 2px solid #ffb000;
+}
+.hud-border::before {
+  top: -2px;
+  left: -2px;
+  border-right: none;
+  border-bottom: none;
+}
+.hud-border::after {
+  bottom: -2px;
+  right: -2px;
+  border-left: none;
+  border-top: none;
+}
+
+/* Amber HUD look: blueprint grid, steel panels, radar sweep */
+body {
+  background-image:
+    linear-gradient(rgba(255, 176, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 176, 0, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-attachment: fixed;
+}
+.hud-border { background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,176,0,0.02)); }
+.radar { background: conic-gradient(from 0deg, rgba(255, 176, 0, 0.35), transparent 25%); }
+::selection { background: #ffb000; color: #000; }
