@@ -2,167 +2,209 @@
 @tailwind components;
 @tailwind utilities;
 
-* {
-  box-sizing: border-box;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #07090d;
+    color: #e2e8f0;
+  }
+
+  body {
+    background-color: #07090d;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(34, 211, 238, 0.08), transparent),
+      linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+    background-size: 100% 100%, 56px 56px, 56px 56px;
+    background-attachment: fixed;
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: rgba(34, 211, 238, 0.28);
+    color: #f8fafc;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #07090d;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(34, 211, 238, 0.35);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(34, 211, 238, 0.6);
+  }
 }
 
-body {
-  background-color: #0a0a0c;
-  color: #ffb000;
-  font-family: 'JetBrains Mono', monospace;
-  overflow-x: hidden;
-  cursor: crosshair;
+@layer components {
+  /* Ultra-subtle atmospheric scanline texture */
+  .scanlines {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      transparent 50%,
+      rgba(0, 0, 0, 0.25) 50%
+    );
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0.05;
+  }
+
+  /* Restrained cybernetic glitch using clip-path (no opaque block) */
+  .glitch-wrapper {
+    position: relative;
+  }
+  .glitch {
+    position: relative;
+    display: inline-block;
+    color: #f8fafc;
+  }
+  .glitch::before,
+  .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.65;
+  }
+  .glitch::before {
+    transform: translateX(1.5px);
+    text-shadow: -1.5px 0 rgba(34, 211, 238, 0.85);
+    animation: glitch-clip-a 4.5s infinite linear alternate-reverse;
+  }
+  .glitch::after {
+    transform: translateX(-1.5px);
+    text-shadow: 1.5px 0 rgba(245, 158, 11, 0.8);
+    animation: glitch-clip-b 3.8s infinite linear alternate-reverse;
+  }
+
+  /* Chamfered Cybernetic Buttons */
+  .cyborg-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 600;
+    font-size: 0.875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #22d3ee;
+    background: rgba(34, 211, 238, 0.06);
+    border: 1px solid rgba(34, 211, 238, 0.45);
+    clip-path: polygon(0 0, 100% 0, 100% 70%, calc(100% - 12px) 100%, 0 100%);
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+    cursor: pointer;
+  }
+  .cyborg-btn:hover {
+    background: rgba(34, 211, 238, 0.16);
+    border-color: #22d3ee;
+    color: #f8fafc;
+    box-shadow: 0 0 24px rgba(34, 211, 238, 0.22);
+  }
+  .cyborg-btn:focus-visible {
+    outline: 2px solid #22d3ee;
+    outline-offset: 3px;
+  }
+
+  .cyborg-btn-primary {
+    background: linear-gradient(135deg, #22d3ee, #0891b2);
+    color: #04070b;
+    border-color: #22d3ee;
+    font-weight: 700;
+  }
+  .cyborg-btn-primary:hover {
+    background: linear-gradient(135deg, #67e8f9, #22d3ee);
+    color: #04070b;
+    box-shadow: 0 0 28px rgba(34, 211, 238, 0.4);
+  }
+
+  /* Precision Glassmorphic HUD Panel */
+  .hud-border {
+    position: relative;
+    background: linear-gradient(160deg, rgba(17, 24, 39, 0.72), rgba(7, 9, 13, 0.88));
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    backdrop-filter: blur(16px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      0 20px 50px -20px rgba(0, 0, 0, 0.7);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  }
+  .hud-border:hover {
+    border-color: rgba(34, 211, 238, 0.35);
+    box-shadow:
+      inset 0 1px 0 rgba(34, 211, 238, 0.18),
+      0 20px 50px -18px rgba(34, 211, 238, 0.14);
+  }
+  .hud-border::before,
+  .hud-border::after {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border: 1.5px solid rgba(34, 211, 238, 0.65);
+    pointer-events: none;
+    transition: border-color 0.3s ease;
+  }
+  .hud-border::before {
+    top: -1px;
+    left: -1px;
+    border-right: none;
+    border-bottom: none;
+  }
+  .hud-border::after {
+    bottom: -1px;
+    right: -1px;
+    border-left: none;
+    border-top: none;
+  }
+  .hud-border:hover::before,
+  .hud-border:hover::after {
+    border-color: #22d3ee;
+  }
+
+  .clip-chamfer {
+    clip-path: polygon(0 0, 100% 0, 100% 75%, calc(100% - 10px) 100%, 0 100%);
+  }
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: #000;
-}
-::-webkit-scrollbar-thumb {
-  background: #ffb000;
+@keyframes glitch-clip-a {
+  0%, 92%, 100% { clip-path: inset(0 0 100% 0); }
+  93% { clip-path: inset(12% 0 68% 0); }
+  95% { clip-path: inset(58% 0 22% 0); }
+  97% { clip-path: inset(32% 0 45% 0); }
 }
 
-/* Glitch Effect */
-.glitch-wrapper {
-  position: relative;
-}
-.glitch {
-  position: relative;
-  color: #fff;
-  z-index: 1;
-}
-.glitch::before, .glitch::after {
-  content: attr(data-text);
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: #0a0a0c;
-}
-.glitch::before {
-  left: 2px;
-  text-shadow: -2px 0 #ff3b1f;
-  clip: rect(24px, 550px, 90px, 0);
-  animation: glitch-anim 3s infinite linear alternate-reverse;
-}
-.glitch::after {
-  left: -2px;
-  text-shadow: -2px 0 #ffb000;
-  clip: rect(85px, 550px, 140px, 0);
-  animation: glitch-anim 2.5s infinite linear alternate-reverse;
-}
-@keyframes glitch-anim {
-  0% { clip: rect(10px, 9999px, 31px, 0); }
-  5% { clip: rect(70px, 9999px, 73px, 0); }
-  10% { clip: rect(16px, 9999px, 91px, 0); }
-  15% { clip: rect(6px, 9999px, 44px, 0); }
-  20% { clip: rect(98px, 9999px, 59px, 0); }
-  25% { clip: rect(18px, 9999px, 12px, 0); }
-  30% { clip: rect(10px, 9999px, 89px, 0); }
-  35% { clip: rect(94px, 9999px, 11px, 0); }
-  40% { clip: rect(4px, 9999px, 60px, 0); }
-  45% { clip: rect(66px, 9999px, 86px, 0); }
-  50% { clip: rect(25px, 9999px, 30px, 0); }
-  55% { clip: rect(14px, 9999px, 4px, 0); }
-  60% { clip: rect(61px, 9999px, 5px, 0); }
-  65% { clip: rect(54px, 9999px, 8px, 0); }
-  70% { clip: rect(24px, 9999px, 20px, 0); }
-  75% { clip: rect(78px, 9999px, 72px, 0); }
-  80% { clip: rect(12px, 9999px, 44px, 0); }
-  85% { clip: rect(83px, 9999px, 22px, 0); }
-  90% { clip: rect(96px, 9999px, 60px, 0); }
-  95% { clip: rect(31px, 9999px, 14px, 0); }
-  100% { clip: rect(51px, 9999px, 49px, 0); }
+@keyframes glitch-clip-b {
+  0%, 90%, 100% { clip-path: inset(0 0 100% 0); }
+  91% { clip-path: inset(65% 0 15% 0); }
+  94% { clip-path: inset(20% 0 60% 0); }
+  98% { clip-path: inset(45% 0 35% 0); }
 }
 
-/* Scanlines overlay */
-.scanlines {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.2));
-  background-size: 100% 4px;
-  pointer-events: none;
-  z-index: 9999;
-  opacity: 0.4;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .glitch::before,
+  .glitch::after {
+    animation: none;
+    display: none;
+  }
+  .animate-pulse,
+  .animate-ping {
+    animation: none !important;
+  }
 }
-
-/* Cyberpunk Buttons */
-.cyborg-btn {
-  background: transparent;
-  color: #ffb000;
-  font-family: 'Chakra Petch', sans-serif;
-  font-weight: 700;
-  text-transform: uppercase;
-  border: 2px solid #ffb000;
-  padding: 12px 24px;
-  position: relative;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  clip-path: polygon(0 0, 100% 0, 100% 65%, 92% 100%, 0 100%);
-}
-.cyborg-btn:hover {
-  background: #ffb000;
-  color: #0a0a0c;
-  box-shadow: 0 0 15px #ffb000, 0 0 30px #ffb000;
-}
-.cyborg-btn-primary {
-  background: #ff3b1f;
-  color: #fff;
-  border-color: #ff3b1f;
-}
-.cyborg-btn-primary:hover {
-  background: transparent;
-  color: #ff3b1f;
-  box-shadow: 0 0 15px #ff3b1f, 0 0 30px #ff3b1f;
-}
-
-/* HUD Borders for cards */
-.hud-border {
-  border: 1px solid rgba(255, 176, 0, 0.2);
-  background: rgba(255, 176, 0, 0.03);
-  position: relative;
-  transition: all 0.3s ease;
-}
-.hud-border:hover {
-  background: rgba(255, 176, 0, 0.08);
-  border-color: rgba(255, 176, 0, 0.5);
-  box-shadow: inset 0 0 20px rgba(255, 176, 0, 0.1);
-}
-.hud-border::before, .hud-border::after {
-  content: '';
-  position: absolute;
-  width: 15px;
-  height: 15px;
-  border: 2px solid #ffb000;
-}
-.hud-border::before {
-  top: -2px;
-  left: -2px;
-  border-right: none;
-  border-bottom: none;
-}
-.hud-border::after {
-  bottom: -2px;
-  right: -2px;
-  border-left: none;
-  border-top: none;
-}
-
-/* Amber HUD look: blueprint grid, steel panels, radar sweep */
-body {
-  background-image:
-    linear-gradient(rgba(255, 176, 0, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 176, 0, 0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
-  background-attachment: fixed;
-}
-.hud-border { background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,176,0,0.02)); }
-.radar { background: conic-gradient(from 0deg, rgba(255, 176, 0, 0.35), transparent 25%); }
-::selection { background: #ffb000; color: #000; }
